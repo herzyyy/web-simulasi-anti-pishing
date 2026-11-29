@@ -21,6 +21,40 @@
     .choice-btn { transition:transform .18s ease, box-shadow .18s ease; }
     .choice-btn:hover { transform:translateY(-2px); }
     .xray-row + .xray-row { border-top:1px solid #e2e8f0; }
+    @media (max-width:639px) {
+      #app > header { padding-block:.5rem; }
+      #main-content { padding-top:.25rem; padding-bottom:1rem; }
+      #landing-screen > div { gap:1rem; padding-block:.5rem; }
+      #landing-screen > div > div:first-child > div:first-child { margin-bottom:.75rem; }
+      #landing-screen h1 + p { margin-top:.5rem; line-height:1.5; }
+      #landing-screen h1 + p + div { margin-top:.75rem; }
+      #player-form { margin-top:1rem; padding:.75rem; }
+      #player-form > div:first-child { margin-bottom:.5rem; }
+      #player-form input { margin-bottom:.75rem; padding-block:.625rem; }
+      #player-form button { margin-top:.75rem; padding-block:.75rem; }
+      #landing-screen > div > div:last-child > div.relative { padding:.75rem; }
+      #landing-screen > div > div:last-child > div.relative > div:first-child { margin-bottom:.5rem; }
+      #landing-screen .space-y-3 > div { gap:.5rem; padding:.625rem; }
+      #landing-screen > div > div:last-child > div.relative > div:last-child { margin-top:.5rem; padding:.625rem; }
+      #game-screen > div > div:first-child { margin-bottom:.5rem; padding:.625rem; }
+      #game-screen > div > div:nth-child(2) { margin-bottom:.5rem; }
+      #game-screen > div > .grid { gap:.5rem; }
+      #game-screen .case-content { min-height:0; padding:.625rem; }
+      #game-screen #mockup .min-h-56 { min-height:10rem; }
+      #game-screen aside { padding:.75rem; }
+      #game-screen aside button { margin-top:.75rem; padding-block:.75rem; }
+      #game-screen aside > div:last-child { margin-top:.5rem; }
+      #game-screen .choice-btn { min-height:3rem; padding-block:.75rem; }
+      #result-screen > div > div:first-child > div { padding-block:1.25rem; }
+      #result-screen .mt-7 { margin-top:1rem; }
+      #result-screen > div > div:nth-child(2) { margin-top:.5rem; }
+      #result-screen > div > div:nth-child(2) > div { padding:.75rem; }
+      #result-screen #recap-list > div { padding-block:.375rem; }
+      #restart-game { margin-top:.75rem; }
+      #feedback-modal > div { padding:.75rem; }
+      #feedback-modal #feedback-reasons,
+      #feedback-modal #feedback-tip { line-height:1.4; }
+    }
     @media (prefers-reduced-motion:reduce) {
       *,*::before,*::after { animation-duration:.01ms!important; animation-iteration-count:1!important; scroll-behavior:auto!important; transition-duration:.01ms!important; }
     }

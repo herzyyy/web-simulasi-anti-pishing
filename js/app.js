@@ -1,7 +1,7 @@
-/* CekLink: logika navigasi, simulasi, penyimpanan progres, dan sertifikat digital. */
+/* CekLink: logika navigasi, simulasi, dan penyimpanan progres. */
 const STORAGE_KEY = 'ceklink-simulator-state-v1';
     const screens = ['landing-screen','game-screen','result-screen'].map(id => document.getElementById(id));
-    const state = { player:{name:'',school:''}, index:0, score:0, answers:[], modalOpen:false };
+    const state = { player:{name:''}, index:0, score:0, answers:[], modalOpen:false };
 
     // Mengubah tampilan utama dengan transisi sederhana tanpa memuat ulang halaman.
     function showScreen(screenId) {
@@ -23,7 +23,7 @@ const STORAGE_KEY = 'ceklink-simulator-state-v1';
     // Menampilkan isi kasus sesuai kanal simulasi serta memperbarui progres pemain.
     function renderCase() {
       const item = scenarios[state.index];
-      document.getElementById('header-player').textContent = `${state.player.name} · ${state.player.school}`;
+      document.getElementById('header-player').textContent = state.player.name;
       document.getElementById('case-count').textContent = `Kasus ${state.index + 1} / ${scenarios.length}`;
       document.getElementById('score-label').textContent = `${state.score} / 800 poin`;
       document.getElementById('progress-bar').style.width = `${(state.index / scenarios.length) * 100}%`;
@@ -92,6 +92,7 @@ const STORAGE_KEY = 'ceklink-simulator-state-v1';
     // Memeriksa jawaban, memperbarui skor, menyorot red flag, dan membuka penjelasan.
     function submitAnswer(answer) {
       if (state.modalOpen) return;
+      window.scrollTo({top:0,behavior:'smooth'});
       const item = scenarios[state.index];
       const correct = (answer === 'phishing') === item.isPhishing;
       state.answers[state.index] = {answer,correct};
@@ -146,69 +147,6 @@ const STORAGE_KEY = 'ceklink-simulator-state-v1';
       showScreen('result-screen');
     }
 
-    // Menggambar sertifikat ke Canvas lalu mengunduh hasilnya sebagai PNG.
-    function downloadCertificate() {
-      const status = document.getElementById('certificate-status');
-      try {
-        const canvas = document.createElement('canvas');
-        canvas.width = 1600;
-        canvas.height = 1120;
-        const context = canvas.getContext('2d');
-        if (!context) throw new Error('Canvas tidak tersedia di browser ini.');
-        const gradient = context.createLinearGradient(0,0,1600,1120);
-        gradient.addColorStop(0,'#0f172a');
-        gradient.addColorStop(1,'#12324a');
-        context.fillStyle = gradient;
-        context.fillRect(0,0,canvas.width,canvas.height);
-        context.strokeStyle = '#06b6d4';
-        context.lineWidth = 5;
-        context.strokeRect(42,42,1516,1036);
-        context.strokeStyle = 'rgba(255,255,255,.25)';
-        context.lineWidth = 1;
-        context.strokeRect(62,62,1476,996);
-        context.textAlign = 'center';
-        context.fillStyle = '#67e8f9';
-        context.font = '700 24px "Plus Jakarta Sans", sans-serif';
-        context.fillText('CEKLINK  ·  SIMULATOR ANTI-PHISHING',800,160);
-        context.fillStyle = '#ffffff';
-        context.font = '800 62px "Plus Jakarta Sans", sans-serif';
-        context.fillText('SERTIFIKAT PENCAPAIAN',800,286);
-        context.fillStyle = '#cbd5e1';
-        context.font = '400 27px "Plus Jakarta Sans", sans-serif';
-        context.fillText('Diberikan dengan bangga kepada',800,380);
-        context.fillStyle = '#67e8f9';
-        context.font = '800 60px "Plus Jakarta Sans", sans-serif';
-        context.fillText(state.player.name,800,482);
-        context.fillStyle = '#cbd5e1';
-        context.font = '500 25px "Plus Jakarta Sans", sans-serif';
-        context.fillText(state.player.school,800,535);
-        context.fillStyle = '#ffffff';
-        context.font = '700 28px "Plus Jakarta Sans", sans-serif';
-        context.fillText('telah menyelesaikan 8 simulasi literasi anti-phishing',800,635);
-        context.fillStyle = '#a5f3fc';
-        context.font = '700 31px "Plus Jakarta Sans", sans-serif';
-        const title = state.score >= 700 ? 'Cyber Guardian (Duta Anti-Phishing)' : state.score >= 400 ? 'Digital Detective (Cukup Teliti)' : 'Cyber Rookie (Perlu Waspada)';
-        context.fillText(title,800,715);
-        context.fillStyle = '#ffffff';
-        context.font = '800 33px "JetBrains Mono", monospace';
-        context.fillText(`SKOR  ${state.score} / 800`,800,805);
-        context.fillStyle = '#94a3b8';
-        context.font = '500 21px "Plus Jakarta Sans", sans-serif';
-        context.fillText(`Tanggal: ${new Intl.DateTimeFormat('id-ID',{day:'numeric',month:'long',year:'numeric'}).format(new Date())}`,800,920);
-        context.fillStyle = '#64748b';
-        context.font = '400 17px "Plus Jakarta Sans", sans-serif';
-        context.fillText('Belajar aman, berpikir kritis, dan selalu cek sebelum klik.',800,1000);
-        const link = document.createElement('a');
-        link.download = `Sertifikat-CekLink-${state.player.name.trim().replace(/[^a-z0-9]+/gi,'-') || 'Pelajar'}.png`;
-        link.href = canvas.toDataURL('image/png');
-        link.click();
-        status.textContent = 'Sertifikat berhasil diunduh.';
-      } catch (error) {
-        console.error('Sertifikat gagal dibuat.',error);
-        status.textContent = 'Sertifikat gagal dibuat. Coba browser lain.';
-      }
-    }
-
     // Mengembalikan permainan ke halaman awal dengan data pemain tetap terisi.
     function restartGame() {
       state.index = 0;
@@ -216,21 +154,17 @@ const STORAGE_KEY = 'ceklink-simulator-state-v1';
       state.answers = [];
       state.modalOpen = false;
       document.getElementById('player-name').value = state.player.name;
-      document.getElementById('player-school').value = state.player.school;
       saveState();
       showScreen('landing-screen');
     }
 
-    // Menghubungkan formulir, pilihan jawaban, X-Ray, navigasi, dan unduhan sertifikat.
+    // Menghubungkan formulir, pilihan jawaban, X-Ray, dan navigasi.
     function initializeApp() {
       document.getElementById('player-form').addEventListener('submit',event => {
         event.preventDefault();
         const formData = new FormData(event.currentTarget);
-        state.player = {
-          name:String(formData.get('name') || '').trim(),
-          school:String(formData.get('school') || '').trim()
-        };
-        if (!state.player.name || !state.player.school) return;
+        state.player = {name:String(formData.get('name') || '').trim()};
+        if (!state.player.name) return;
         state.index = 0;
         state.score = 0;
         state.answers = [];
@@ -252,7 +186,6 @@ const STORAGE_KEY = 'ceklink-simulator-state-v1';
         renderCase();
       });
       document.getElementById('restart-game').addEventListener('click',restartGame);
-      document.getElementById('download-certificate').addEventListener('click',downloadCertificate);
       document.getElementById('exit-game').addEventListener('click',() => {
         if (window.confirm('Keluar dari simulasi? Progres saat ini akan direset.')) restartGame();
       });
