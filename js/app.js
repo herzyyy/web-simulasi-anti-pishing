@@ -104,19 +104,22 @@ const STORAGE_KEY = 'ceklink-simulator-state-v1';
         if (flag) flag.classList.add('flag-highlight');
       }
       const icon = document.getElementById('feedback-icon');
-      icon.className = `grid h-12 w-12 place-items-center rounded-2xl text-xl ${correct?'bg-emerald-100 text-emerald-700':'bg-amber-100 text-amber-700'}`;
-      icon.textContent = correct ? '🎯' : '💡';
+      icon.className = `feedback-icon grid h-11 w-11 place-items-center rounded-lg ${correct?'bg-emerald-50 text-emerald-700':'bg-amber-50 text-amber-700'}`;
+      icon.innerHTML = correct
+        ? '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+        : '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 4.9 2.9 17.7A1.5 1.5 0 0 0 4.2 20h15.6a1.5 1.5 0 0 0 1.3-2.3L13.7 4.9a2 2 0 0 0-3.4 0Z" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>';
       document.getElementById('feedback-kicker').textContent = correct ? 'Jawabanmu tepat · +100 poin' : 'Belum tepat · tetap semangat!';
       document.getElementById('feedback-kicker').className = `mt-4 text-[10px] font-extrabold uppercase tracking-[.18em] ${correct?'text-emerald-700':'text-amber-700'}`;
       document.getElementById('feedback-title').textContent = correct ? 'Analisis yang jeli!' : (item.isPhishing ? 'Ternyata ini phishing!' : 'Ternyata pesan ini aman!');
       document.getElementById('feedback-summary').textContent = item.isPhishing
         ? 'Ada beberapa tanda bahaya yang penting untuk dikenali. Periksa bukti berikut sebelum mengeklik pesan serupa.'
         : 'Pesan ini memiliki ciri yang sesuai, tetapi tetap biasakan memeriksa alamat dan konteks sebelum bertindak.';
-      document.getElementById('feedback-reason-heading').textContent = item.isPhishing ? '🚩 Kenapa ini phishing?' : '✅ Kenapa ini aman?';
+      document.getElementById('feedback-reason-heading').textContent = item.isPhishing ? 'Kenapa ini phishing?' : 'Kenapa ini aman?';
       document.getElementById('feedback-reasons').innerHTML = item.reasons.map(reason => `<li>${escapeHTML(reason)}</li>`).join('');
       document.getElementById('feedback-tip').textContent = item.tip;
       document.getElementById('next-case').innerHTML = state.index === scenarios.length - 1
-        ? 'Lihat Hasil Akhir <span>→</span>' : 'Lanjut ke Kasus Berikutnya <span>→</span>';
+        ? 'Lihat hasil akhir <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+        : 'Lanjut ke kasus berikutnya <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
       document.getElementById('feedback-modal').classList.remove('hidden');
       document.getElementById('feedback-modal').classList.add('flex');
       document.getElementById('next-case').focus();
@@ -136,7 +139,7 @@ const STORAGE_KEY = 'ceklink-simulator-state-v1';
       document.getElementById('recap-list').innerHTML = scenarios.map((item,index) => {
         const answer = state.answers[index];
         const correct = Boolean(answer && answer.correct);
-        return `<div class="flex items-center gap-3 rounded-xl border border-slate-100 px-3 py-2.5"><span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg ${correct?'bg-emerald-50 text-emerald-700':'bg-amber-50 text-amber-700'} text-sm">${correct?'✓':'!'}</span><div class="min-w-0 flex-1"><p class="truncate text-xs font-bold text-slate-700">${escapeHTML(item.title)}</p><p class="mt-0.5 text-[10px] text-slate-400">Kasus ${item.id} · Jawaban: ${answer ? (answer.answer==='phishing'?'Phishing':'Aman') : 'Belum dijawab'}</p></div><span class="text-[10px] font-extrabold ${correct?'text-emerald-700':'text-amber-700'}">${correct?'+100':'0'} pts</span></div>`;
+        return `<div class="flex items-center gap-3 rounded-lg border border-slate-200 px-3 py-2.5"><span class="mono grid h-8 w-8 shrink-0 place-items-center rounded-md ${correct?'bg-emerald-50 text-emerald-700':'bg-amber-50 text-amber-700'} text-xs font-semibold">${correct?'✓':'!'}</span><div class="min-w-0 flex-1"><p class="truncate text-xs font-semibold text-slate-700">${escapeHTML(item.title)}</p><p class="mono mt-0.5 text-[10px] text-slate-500">Kasus ${item.id} · Jawaban: ${answer ? (answer.answer==='phishing'?'Phishing':'Aman') : 'Belum dijawab'}</p></div><span class="mono text-[10px] font-semibold ${correct?'text-emerald-700':'text-amber-700'}">${correct?'+100':'0'} pts</span></div>`;
       }).join('');
       document.getElementById('progress-bar').style.width = '100%';
       try {

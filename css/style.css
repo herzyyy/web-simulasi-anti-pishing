@@ -1,68 +1,234 @@
-/* CekLink: aturan visual khusus aplikasi dan penyempurnaan tema Tailwind. */
-:root { color-scheme: light; --navy:#0f172a; --cyan:#06b6d4; --safe:#10b981; --danger:#ef4444; }
-    * { box-sizing: border-box; }
-    body { font-family: 'Plus Jakarta Sans', sans-serif; background:#f6f9fc; color:var(--navy); }
-    button, input { font:inherit; }
-    .mono { font-family:'JetBrains Mono',monospace; }
-    .app-bg {
-      background-image: radial-gradient(ellipse at 9% 0%,rgba(6,182,212,.11),transparent 33%),
-        radial-gradient(ellipse at 94% 19%,rgba(16,185,129,.08),transparent 28%);
-    }
-    .screen { animation: screen-in .38s ease both; }
-    @keyframes screen-in { from { opacity:0; transform:translateY(9px); } to { opacity:1; transform:translateY(0); } }
-    .soft-shadow { box-shadow:0 20px 60px rgba(15,23,42,.08); }
-    .device-frame { border:8px solid #111827; border-radius:30px; background:#fff; overflow:hidden; box-shadow:0 22px 50px rgba(15,23,42,.17); }
-    .device-notch { width:92px; height:18px; border-radius:0 0 14px 14px; background:#111827; margin:0 auto 3px; }
-    .flag-highlight { position:relative; z-index:1; outline:3px solid var(--danger)!important; outline-offset:3px; border-radius:5px; animation:flag-pulse 1.15s ease-in-out infinite; }
-    @keyframes flag-pulse { 50% { outline-color:rgba(239,68,68,.25); box-shadow:0 0 0 6px rgba(239,68,68,.12); } }
-    .progress-fill { transition:width .5s ease; }
-    .modal-backdrop { background:rgba(15,23,42,.72); backdrop-filter:blur(5px); }
-    .case-content { min-height:310px; }
-    .choice-btn { transition:transform .18s ease, box-shadow .18s ease; }
-    .choice-btn:hover { transform:translateY(-2px); }
-    .xray-row + .xray-row { border-top:1px solid #e2e8f0; }
-    @media (max-width:639px) {
-      #app > header { padding-block:.5rem; }
-      #main-content { padding-top:.25rem; padding-bottom:1rem; }
-      #landing-screen > div { gap:1rem; padding-block:.5rem; }
-      #landing-screen > div > div:first-child > div:first-child { margin-bottom:.75rem; }
-      #landing-screen h1 + p { margin-top:.5rem; line-height:1.5; }
-      #landing-screen h1 + p + div { margin-top:.75rem; }
-      #player-form { margin-top:1rem; padding:.75rem; }
-      #player-form > div:first-child { margin-bottom:.5rem; }
-      #player-form input { margin-bottom:.75rem; padding-block:.625rem; }
-      #player-form button { margin-top:.75rem; padding-block:.75rem; }
-      #landing-screen > div > div:last-child > div.relative { padding:.75rem; }
-      #landing-screen > div > div:last-child > div.relative > div:first-child { margin-bottom:.5rem; }
-      #landing-screen .space-y-3 > div { gap:.5rem; padding:.625rem; }
-      #landing-screen > div > div:last-child > div.relative > div:last-child { margin-top:.5rem; padding:.625rem; }
-      #game-screen > div > div:first-child { margin-bottom:.5rem; padding:.625rem; }
-      #game-screen > div > div:nth-child(2) { margin-bottom:.5rem; }
-      #game-screen > div > .grid { gap:.5rem; }
-      #game-screen .case-content { min-height:0; padding:.625rem; }
-      #game-screen #mockup .min-h-56 { min-height:10rem; }
-      #game-screen aside { padding:.75rem; }
-      #game-screen aside button { margin-top:.75rem; padding-block:.75rem; }
-      #game-screen aside > div:last-child { margin-top:.5rem; }
-      #game-screen .choice-btn { min-height:3rem; padding-block:.75rem; }
-      #result-screen > div > div:first-child > div { padding-block:1.25rem; }
-      #result-screen .mt-7 { margin-top:1rem; }
-      #result-screen > div > div:nth-child(2) { margin-top:.5rem; }
-      #result-screen > div > div:nth-child(2) > div { padding:.75rem; }
-      #result-screen #recap-list > div { padding-block:.375rem; }
-      #restart-game { margin-top:.75rem; }
-      #feedback-modal > div { padding:.75rem; }
-      #feedback-modal #feedback-reasons,
-      #feedback-modal #feedback-tip { line-height:1.4; }
-    }
-    @media (prefers-reduced-motion:reduce) {
-      *,*::before,*::after { animation-duration:.01ms!important; animation-iteration-count:1!important; scroll-behavior:auto!important; transition-duration:.01ms!important; }
-    }
+:root {
+  color-scheme: light;
+  --ink: #0f172a;
+  --muted: #475569;
+  --line: #e2e8f0;
+  --canvas: #f8fafc;
+  --blue: #1d4ed8;
+  --safe: #059669;
+  --danger: #dc2626;
+  --amber: #d97706;
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+}
 
-/* Warna tema yang sebelumnya disediakan melalui konfigurasi Tailwind inline. */
-.bg-navy { background-color: #0f172a; }
-.text-navy { color: #0f172a; }
-.text-cyan { color: #06b6d4; }
-.bg-safe { background-color: #10b981; }
-.text-safe { color: #10b981; }
-.result-glow { background-image: radial-gradient(circle at 50% 0%, #06b6d4, transparent 58%); }
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button, input { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+.mono { font-family: 'JetBrains Mono', monospace; }
+
+.app-bg { background: var(--canvas); }
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid rgba(226, 232, 240, .9);
+  background: rgba(255, 255, 255, .86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.brand-link { text-decoration: none; }
+.brand-mark { border-radius: 9px; }
+.header-assurance { letter-spacing: -.01em; }
+.header-assurance > span { box-shadow: 0 0 0 3px #ecfdf5; }
+.header-mobile-label { font-family: 'JetBrains Mono', monospace; }
+
+#main-content { min-height: calc(100vh - 116px); }
+.landing-grid { min-height: min(660px, calc(100vh - 150px)); }
+
+.eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+h1, h2, h3, p { text-wrap: pretty; }
+#landing-screen h1,
+#game-screen #case-title,
+#result-screen h1,
+#feedback-title {
+  letter-spacing: -.04em;
+}
+
+.player-form,
+.mission-board-inner,
+.game-progress,
+.mockup-frame,
+.hint-panel,
+.result-banner,
+.recap-panel,
+.feedback-dialog {
+  box-shadow: 0 1px 2px rgba(15, 23, 42, .04);
+}
+
+.player-form { border-radius: 12px; }
+.player-form input {
+  min-height: 44px;
+  color: var(--ink);
+  transition: border-color 150ms var(--ease-out), box-shadow 150ms var(--ease-out), background-color 150ms var(--ease-out);
+}
+
+.player-form input::placeholder { color: #94a3b8; }
+.player-form input:focus-visible { outline: none; }
+
+.button-primary,
+.button-secondary,
+.choice-btn,
+.button-quiet {
+  transition: color 150ms var(--ease-out), background-color 150ms var(--ease-out), border-color 150ms var(--ease-out), box-shadow 150ms var(--ease-out), transform 150ms var(--ease-out);
+}
+
+.button-primary { border: 1px solid var(--ink); }
+.button-primary:hover { background-color: #1e293b; }
+.button-primary:active,
+.button-secondary:active,
+.choice-btn:active { transform: scale(.99); }
+
+.button-secondary { box-shadow: 0 1px 2px rgba(15, 23, 42, .03); }
+.button-secondary:focus-visible,
+.button-primary:focus-visible,
+.choice-btn:focus-visible,
+#exit-game:focus-visible {
+  outline: 2px solid rgba(29, 78, 216, .45);
+  outline-offset: 2px;
+}
+
+.mission-board { isolation: isolate; }
+.mission-board-inner { border-radius: 12px; }
+.mission-step { transition: border-color 150ms var(--ease-out), background-color 150ms var(--ease-out); }
+.mission-step:hover { border-color: #cbd5e1; background: #fff; }
+.step-icon { border: 1px solid var(--line); }
+.simulation-note { border-radius: 8px; }
+
+.game-progress { border-radius: 11px; }
+.progress-fill { transition: width 350ms var(--ease-out); }
+.simulation-badge { white-space: nowrap; }
+.mockup-frame { border-radius: 11px; }
+.mockup-toolbar { min-height: 42px; }
+.case-content { min-height: 310px; }
+.hint-panel { border-radius: 11px; }
+.hint-note { border-radius: 8px; }
+
+.choice-btn {
+  min-height: 54px;
+  border-width: 1px;
+  border-radius: 9px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, .025);
+}
+.choice-btn:hover { transform: translateY(-1px); }
+.choice-btn[data-answer="safe"]:hover { border-color: #34d399; background: #f0fdf4; }
+.choice-btn[data-answer="phishing"]:hover { border-color: #f87171; background: #fff7f7; }
+.choice-btn:disabled { opacity: .6; }
+
+.result-banner { border-radius: 12px; }
+.result-mark { border-radius: 9px; }
+.result-metric { border-radius: 9px; }
+.result-title { border-radius: 6px; }
+.recap-panel { border-radius: 11px; }
+.site-footer { color: #64748b; }
+
+.modal-backdrop {
+  background: rgba(15, 23, 42, .48);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.feedback-dialog { border-radius: 12px; }
+.feedback-icon { border-radius: 9px; }
+.feedback-tip { border-radius: 8px; }
+#feedback-reasons li::marker { color: #94a3b8; }
+#next-case { min-height: 48px; }
+.xray-row + .xray-row { border-top: 1px solid var(--line); }
+
+.screen { animation: screen-in 260ms var(--ease-out) both; }
+@keyframes screen-in {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.device-frame {
+  overflow: hidden;
+  border: 8px solid #111827;
+  border-radius: 30px;
+  background: #fff;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, .12);
+}
+.device-notch { width: 92px; height: 18px; margin: 0 auto 3px; border-radius: 0 0 14px 14px; background: #111827; }
+.flag-highlight {
+  position: relative;
+  z-index: 1;
+  outline: 3px solid var(--danger) !important;
+  outline-offset: 3px;
+  border-radius: 5px;
+  animation: flag-pulse 1.15s ease-in-out infinite;
+}
+@keyframes flag-pulse {
+  50% { outline-color: rgba(220, 38, 38, .25); box-shadow: 0 0 0 5px rgba(220, 38, 38, .1); }
+}
+
+.bg-navy { background-color: var(--ink); }
+.text-navy { color: var(--ink); }
+.text-cyan { color: var(--blue); }
+.bg-safe { background-color: var(--safe); }
+.text-safe { color: var(--safe); }
+.result-glow { background: none; }
+
+@media (max-width: 639px) {
+  #main-content { padding-top: 1.25rem; padding-bottom: 1.25rem; }
+  .landing-grid { min-height: 0; gap: 1.75rem; padding-block: .5rem; }
+  #landing-screen h1 { font-size: clamp(2rem, 9vw, 2.75rem); }
+  #landing-screen h1 + p { margin-top: .75rem; line-height: 1.55; }
+  #landing-screen h1 + p + div { margin-top: 1rem; }
+  .player-form { margin-top: 1.5rem; padding: 1rem; }
+  .player-form > div:first-child { margin-bottom: .75rem; }
+  .player-form input { margin-bottom: .75rem; padding-block: .7rem; }
+  .player-form button { margin-top: .75rem; padding-block: .8rem; }
+  .mission-board-inner { padding: 1rem; }
+  .mission-board-inner > div:first-child { margin-bottom: .75rem; }
+  .mission-steps { gap: .5rem; }
+  .mission-step { gap: .65rem; padding: .7rem; }
+  .simulation-note { margin-top: .75rem; padding: .75rem; }
+  #game-screen > div > div:first-child { margin-bottom: .75rem; padding: .75rem; }
+  #game-screen > div > div:nth-child(2) { margin-bottom: .75rem; }
+  #game-screen > div > .game-layout { gap: .75rem; }
+  #game-screen .case-content { min-height: 0; padding: .75rem; }
+  #game-screen #mockup .min-h-56 { min-height: 10rem; }
+  #game-screen aside { padding: 1rem; }
+  #game-screen aside button { margin-top: .75rem; padding-block: .75rem; }
+  #game-screen aside > div:last-child { margin-top: .75rem; }
+  #game-screen .choice-btn { min-height: 3rem; padding-block: .75rem; }
+  #result-screen > div > div:first-child > div { padding-block: 1.5rem; }
+  #result-screen .mt-7 { margin-top: 1rem; }
+  #result-screen > div > div:nth-child(2) { margin-top: .75rem; }
+  #result-screen > div > div:nth-child(2) > div { padding: 1rem; }
+  #result-screen #recap-list > div { padding-block: .5rem; }
+  #restart-game { margin-top: 1rem; }
+  #feedback-modal > div { padding: 1rem; }
+  #feedback-modal #feedback-reasons,
+  #feedback-modal #feedback-tip { line-height: 1.5; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
